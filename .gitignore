@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.env
+.venv
+venv/
+venv.bak/
+
+# Data and Secrets
+data.json
+*.db
+*.sqlite3
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Flutter/Android/iOS specific
+flutterdemo/geeguard_flutter/build/
+flutterdemo/geeguard_flutter/.dart_tool/
+flutterdemo/geeguard_flutter/.flutter-plugins
+flutterdemo/geeguard_flutter/.flutter-plugins-dependencies
+flutterdemo/geeguard_flutter/.pub-cache/
+flutterdemo/geeguard_flutter/.pub/
+flutterdemo/geeguard_flutter/android/.gradle/
+flutterdemo/geeguard_flutter/android/local.properties
+flutterdemo/geeguard_flutter/ios/Pods/
+flutterdemo/geeguard_flutter/ios/.symlinks/
+flutterdemo/geeguard_flutter/ios/Flutter/Flutter.podspec
+flutterdemo/geeguard_flutter/ios/Flutter/App.framework
+flutterdemo/geeguard_flutter/ios/Flutter/Flutter.framework
+flutterdemo/geeguard_flutter/ios/Flutter/Generated.xcconfig
+
+# Android Examples specific
+geeguard-android-2.7.1.1/Example/geeguard-android-example/local.properties
+geeguard-android-2.7.1.1/Example/geeguard-android-example/.gradle/
+geeguard-android-2.7.1.1/Example/geeguard-android-example/build/
+geeguard-android-2.7.1.1/Example/geeguard-android-example/app/build/
+
+# GT4 Android specific
+gt4-android-sec/Example/gt-captcha-v4-android-example/local.properties
+gt4-android-sec/Example/gt-captcha-v4-android-example/.gradle/
+gt4-android-sec/Example/gt-captcha-v4-android-example/build/
+gt4-android-sec/Example/gt-captcha-v4-android-example/app/build/
+
+# Custom share folder
+share/

@@ -1,0 +1,6 @@
+framework module GeeGuardSDK {
+  umbrella header "GeeGuardSDK.h"
+
+  export *
+  module * { export * }
+}
