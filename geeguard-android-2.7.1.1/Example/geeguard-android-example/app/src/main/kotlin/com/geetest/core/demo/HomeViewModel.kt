@@ -89,7 +89,7 @@ class HomeViewModel : ViewModel() {
     }
 
     private fun sendTokenToServer(geeToken: String) {
-        _text.value = "【状态】成功获取 GeeToken\n长度: ${geeToken.length}\n正在发送给远程服务器 (YOUR_SERVER_IP:28591)..."
+        _text.value = "【状态】成功获取 GeeToken\n长度: ${geeToken.length}\n正在发送给本机服务器 (10.0.2.2:28591)..."
         
         try {
             val client = OkHttpClient.Builder()
@@ -104,7 +104,7 @@ class HomeViewModel : ViewModel() {
             val body = json.toString().toRequestBody(mediaType)
             
             val request = Request.Builder()
-                .url("http://YOUR_SERVER_IP:28591/verify")
+                .url("http://10.0.2.2:28591/verify")
                 .post(body)
                 .build()
             
@@ -122,7 +122,7 @@ class HomeViewModel : ViewModel() {
                 _text.value = "【请求失败】\nHTTP 状态码: ${response.code}\n错误信息: $resultBody"
             }
         } catch (e: Exception) {
-            _text.value = "【网络异常】\n请求远程服务器失败。\n请检查:\n1. 你的服务器 YOUR_SERVER_IP 的 28591 端口是否已经在安全组/防火墙中放行（很重要！）\n2. 手机网络是否正常\n\n错误详情: ${e.javaClass.simpleName} - ${e.message}"
+            _text.value = "【网络异常】\n请求本机服务器失败。\n请检查:\n1. 本机 `server_demo/app.py` 是否已经启动\n2. 28591 端口是否被本机占用或拦截\n3. 模拟器是否可访问 10.0.2.2\n\n错误详情: ${e.javaClass.simpleName} - ${e.message}"
         }
     }
 }

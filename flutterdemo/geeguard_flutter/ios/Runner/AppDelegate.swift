@@ -12,12 +12,17 @@ import GTCaptcha4
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    let registrar = self.registrar(forPlugin: "GeetestPlugin")!
+    // 初始化 GeeGuard 设备验
+    GeeGuard.register(withAppID: "x5yrzbp7kzrjikxlpxyskdcfzzn79kwa")
+
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "GeetestPlugin")!
     let geetestChannel = FlutterMethodChannel(name: "com.geetest.geeguard/api",
                                               binaryMessenger: registrar.messenger())
-    
-    // 初始化 GeeGuard 设备验
-    GeeGuard.register(withAppID: "YOUR_GEEGUARD_IOS_ID")
 
     geetestChannel.setMethodCallHandler({
       (call: FlutterMethodCall, result: @escaping FlutterResult) -> Void in
@@ -25,12 +30,16 @@ import GTCaptcha4
           // 获取设备指纹
           DispatchQueue.main.async {
               GeeGuard.submitReceipt(withSign: nil) { receipt, error in
-                  if let token = receipt?.geeToken {
-                      result(token)
-                  } else {
-                      result(FlutterError(code: "UNAVAILABLE",
-                                        message: error?.localizedDescription ?? "Failed to get GeeToken",
-                                        details: nil))
+                  DispatchQueue.main.async {
+                      if let token = receipt?.respondedGeeToken, !token.isEmpty {
+                          result(token)
+                      } else if let token = receipt?.geeToken, !token.isEmpty {
+                          result(token)
+                      } else {
+                          result(FlutterError(code: "UNAVAILABLE",
+                                            message: error?.localizedDescription ?? "Failed to get GeeToken",
+                                            details: nil))
+                      }
                   }
               }
           }
@@ -46,12 +55,6 @@ import GTCaptcha4
           result(FlutterMethodNotImplemented)
       }
     })
-
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
-  }
-
-  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
-    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
   }
 
   // GT4 Delegate

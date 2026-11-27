@@ -16,8 +16,8 @@ import kotlinx.coroutines.withContext
 
 class MainActivity: FlutterActivity() {
     private val CHANNEL = "com.geetest.geeguard/api"
-    private val APP_ID = "YOUR_GEEGUARD_ANDROID_ID"
-    private val GT4_ID = "YOUR_GT4_ANDROID_ID"
+    private val APP_ID = "oso79yoc2iiei5lzgoimfr3xn154jtee"
+    private val GT4_ID = "22ea998073763d3c08dc5d80022b1a5d"
     
     private var captchaClient: GTCaptcha4Client? = null
 

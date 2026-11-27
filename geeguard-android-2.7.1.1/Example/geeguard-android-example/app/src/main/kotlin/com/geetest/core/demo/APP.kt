@@ -3,8 +3,7 @@ package com.geetest.core.demo
 import android.app.Application
 import com.geetest.core.GeeGuard
 
-// 替换成您申请的 AppId
-const val APP_ID = "YOUR_GEEGUARD_ANDROID_ID"
+const val APP_ID = "oso79yoc2iiei5lzgoimfr3xn154jtee"
 
 class APP : Application() {
     override fun onCreate() {
